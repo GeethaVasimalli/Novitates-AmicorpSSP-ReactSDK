@@ -1,0 +1,128 @@
+{
+  "name": "Novitates_NTDXComponents_HotspotViewer",
+  "label": "Hotspot Viewer",
+  "description": "Region Hotspot awareness on the image",
+  "organization": "Novitates",
+  "version": "0.0.1",
+  "library": "NTDXComponents",
+  "componentKey": "Novitates_NTDXComponents_HotspotViewer",
+  "type": "Field",
+  "subtype": "Picklist",
+  "subtypeLabel": "Picklist",
+  "icon": "images/pz-url-active.svg",
+  "properties": [
+    {
+      "label": "Conditions",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "required",
+          "label": "Required",
+          "format": "REQUIRED",
+          "visibility": "(!readOnly = true)"
+        },
+        {
+          "name": "disabled",
+          "label": "Disabled",
+          "format": "DISABLED",
+          "visibility": "(!readOnly = true)"
+        },
+        {
+          "name": "visibility",
+          "label": "Visibility",
+          "format": "VISIBILITY"
+        }
+      ]
+    },
+    {
+      "label": "Hotspot Viewer Settings",
+      "format": "GROUP",
+      "properties": [
+        {
+          "name": "dataPageName",
+          "label": "Image Configuration Data Page Name",
+          "format": "TEXT",
+          "required": true,
+          "defaultValue": "D_ImageConfiguration",
+          "helpText": "Data page name to fetch configuration source and items based on the image URL"
+        },
+        {
+          "name": "modalDataPageName",
+          "label": "Modal Detail Data Page Name",
+          "format": "TEXT",
+          "required": false,
+          "defaultValue": "",
+          "helpText": "Optional. Data page name to fetch detail/modal data for each hotspot on hover (getPageDataAsync). The data page is called with parameter Name set to the hotspot's name."
+        },
+        {
+          "name": "hideLabel",
+          "label": "Hide Label",
+          "format": "BOOLEAN",
+          "defaultValue": false,
+          "helpText": "Hide the field label above the component"
+        },
+        {
+          "name": "selectedColor",
+          "label": "Selected Color (Hex)",
+          "format": "TEXT",
+          "defaultValue": "#28a745",
+          "helpText": "Hex color code for selected hotspot areas (e.g., #28a745 for green)"
+        },
+        {
+          "name": "unselectedColor",
+          "label": "Unselected Color (Hex)",
+          "format": "TEXT",
+          "defaultValue": "#007bff",
+          "helpText": "Hex color code for unselected hotspot areas (e.g., #007bff for blue)"
+        },
+        {
+          "name": "selectedItemsProperty",
+          "label": "Selected Value Property",
+          "format": "TEXT",
+          "defaultValue": "",
+          "helpText": "Single scalar property reference. The selected hotspot's pyGUID is set here via triggerFieldChange when the user selects a hotspot (e.g. .SelectedHotspotGUID)."
+        }
+      ]
+    },
+    {
+      "label": "Advanced",
+      "format": "GROUP",
+      "collapsible": true,
+      "properties": [
+        {
+          "name": "testId",
+          "label": "Test ID",
+          "format": "TEXT",
+          "ignorePattern": "[^-_\\p{N}\\p{L}]",
+          "includeAnnotations": false
+        }
+      ]
+    },
+    {
+      "format": "LABEL",
+      "label": "About",
+      "name": "PegaAboutLabel",
+      "variant": "h3"
+    },
+    {
+      "format": "LABEL",
+      "label": "Novitates_NTDXComponents 0.0.1, Tue Feb 10 2026, 25.1.1-200",
+      "name": "PegaAboutData",
+      "variant": "primary"
+    }
+  ],
+  "defaultConfig": {
+    "label": "@L $this.label",
+    "detailFVLItem": true,
+    "isFormWidth": false,
+    "isContainerWidth": false,
+    "dataPageName": "D_ConfigurationSource",
+    "hideLabel": false,
+    "selectedColor": "#28a745",
+    "unselectedColor": "#007bff",
+    "selectedItemsProperty": ""
+  },
+  "buildDate": "2026-02-10T11:19:44.782Z",
+  "infinityVersion": "25.1.1-200",
+  "packageCosmosVersion": "8.8.0"
+}

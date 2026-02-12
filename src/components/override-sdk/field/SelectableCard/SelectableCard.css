@@ -1,0 +1,355 @@
+/* SelectableCard override – custom UI for radio/checkbox cards (e.g. Services) */
+
+.psdk-selectable-card {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+}
+
+.psdk-selectable-card > div {
+  flex: 1 1;
+  min-width: 200px;
+}
+
+/* Card container */
+.psdk-selectable-card .MuiCard-root {
+  border-radius: 5px;
+  border: 1px solid #d9d9d9;
+  box-shadow: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  overflow: hidden;
+}
+
+.psdk-selectable-card .MuiCard-root:hover {
+  border-color: #e6e6e6;
+  background-color: #dee6ec64;
+}
+
+/* Selected card (radio checked) */
+.psdk-selectable-card .MuiCard-root:has(.MuiRadio-root.Mui-checked),
+.psdk-selectable-card .MuiCard-root:has(.MuiCheckbox-root.Mui-checked) {
+  border-color: var(--app-territory-color);
+  background-color: var(--app-form-bg-color);
+}
+
+/* Card content container (MuiCardContent-root: display flex, two children) */
+.psdk-selectable-card .MuiCardContent-root {
+  display: flex;
+  height: 100%;
+  padding: 0px !important;
+  gap: 1rem;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* First child: image area */
+.psdk-selectable-card .MuiCardContent-root > div:first-of-type {
+  flex-shrink: 0;
+}
+
+/* Second child: label + fields + radio */
+.psdk-selectable-card .MuiCardContent-root > div:last-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Image area (inline-start / inline-end) */
+.psdk-selectable-card .MuiCardContent-root > div:first-of-type {
+  border-radius: 8px;
+  overflow: hidden;
+  /* min-height: 80px; */
+}
+
+.psdk-selectable-card .MuiCardContent-root img {
+  border-radius: 50%;
+  object-fit: cover;
+  width: 52px;
+  height: 52px;
+}
+
+/* Label and fields */
+.psdk-selectable-card .MuiFormControlLabel-root .MuiTypography-body1 {
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+  color: #6f6c8f;
+}
+
+/* Radio/checkbox alignment – let clicks pass through to Card so label click also selects */
+.psdk-selectable-card .MuiFormControlLabel-root {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Hide radio/checkbox control only (UI) – label and card stay clickable, behavior unchanged */
+.psdk-selectable-card .MuiRadio-root,
+.psdk-selectable-card .MuiCheckbox-root {
+  visibility: hidden;
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.psdk-selectable-card.products {
+  padding-block-end: 1rem;
+}
+.psdk-selectable-card.products .MuiCard-root {
+  background-color: var(--app-neutral-light-color);
+  border-color: transparent;
+  padding: 10px 20px !important;
+}
+
+.psdk-selectable-card.products > div {
+  min-width: fit-content;
+  white-space: nowrap;
+}
+.psdk-selectable-card.products .MuiCard-root:hover .MuiFormControlLabel-root .MuiTypography-body1,
+.psdk-selectable-card.products .MuiCard-root:has(.MuiRadio-root.Mui-checked) .MuiTypography-body1 {
+  color: var(--app-territory-color);
+}
+.psdk-selectable-card.products .MuiCard-root > .MuiCardContent-root > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: auto;
+  row-gap: 0.2rem;
+  column-gap: 1rem;
+  color: var(--banner-text-color);
+}
+.psdk-selectable-card.products .MuiCard-root > .MuiCardContent-root > div label {
+  grid-column: 1 / -1;
+}
+.psdk-selectable-card.products .MuiFormControlLabel-root .MuiTypography-body1 {
+  color: var(--banner-text-color);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.psdk-selectable-card.products .MuiCardContent-root > div > div {
+  color: var(--helper-text-color);
+}
+
+.psdk-selectable-card.products .MuiCardContent-root > div > div > div:nth-child(2) {
+  font-weight: 600;
+}
+
+.psdk-selectable-card.serviceList > div {
+  min-width: fit-content;
+}
+.psdk-selectable-card.serviceList .MuiCardContent-root > div {
+  padding: 5px 0px;
+}
+
+.psdk-selectable-card.serviceList .MuiCardContent-root > div > div > div {
+  font-size: 0.75rem;
+  color: var(--helper-text-color);
+}
+
+/* PackageName cards – Oceonix-style: image on top, name, save amount, price, tenure, retail, level */
+.psdk-selectable-card.PackageName {
+  padding-block-start: 1rem;
+  padding-block-end: 1rem;
+}
+.psdk-selectable-card.PackageName .MuiCard-root {
+  /* border: 1px solid var(--app-neutral-dark-color);
+  background:
+    linear-gradient(var(--app-form-bg-color), var(--app-neutral-light-color)) padding-box,
+    linear-gradient(to bottom, #3F51B5, #cc0f60) border-box; */
+  border-radius: 10px;
+  padding: 0px !important;
+}
+
+.psdk-selectable-card.PackageName .MuiCard-root:hover {
+  transform: translateY(-10px);
+}
+
+/* PackageName selected: background-color + same lift as hover */
+.psdk-selectable-card.PackageName .MuiCard-root:has(.MuiRadio-root.Mui-checked) {
+  background-color: var(--app-form-bg-color);
+  transform: translateY(-10px);
+  box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+  border:none;
+}
+.psdk-selectable-card.PackageName .MuiCardContent-root {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 !important;
+  gap: 0;
+}
+
+/* Image on top, full width (block-start) */
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:first-of-type {
+  /* width: 100%;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-form-bg-color, #f8f9fa);
+  padding: .85rem 1rem !important;
+  box-sizing: border-box; */
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  padding-block: 2rem 0rem;
+  background-color: #E4E2F0;
+  border-radius: 0px;
+}
+
+/* .psdk-selectable-card.PackageName .MuiCardContent-root > div:first-of-type img {
+  width: 100% !important;
+  max-width: 100%;
+  height: 100% !important;
+  object-fit: contain;
+  border-radius: 0 !important;
+} */
+
+/* Content block below image */
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type {
+  width: 100%;
+  padding: 0 0 2rem 0;
+  box-sizing: border-box;
+}
+
+/* Card title (name e.g. "Oceonix 25") */
+.psdk-selectable-card.PackageName .MuiFormControlLabel-root .MuiTypography-body1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #181D27;
+  display: block;
+  text-align: center;
+  width: 100%;
+  text-transform: uppercase;
+  padding: 1rem 0rem ;
+  background-color: #E4E2F0;
+}
+
+/* Save amount – first field row, prominent */
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(1) {
+  color: #181D27;
+  font-weight: 700;
+  font-size: 3rem !important;
+  text-align: center;
+  background-color: #E4E2F0;
+  padding-bottom: 1rem;
+}
+
+/* Monthly price – second field row */
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(2) {
+  font-weight: 600;
+  font-size: 1rem !important;
+  color: #181D27;
+  margin-bottom: 0.15rem;
+  padding: 1.5rem 1rem 1rem 1rem;
+  min-height: 80px;
+}
+.psdk-selectable-card.PackageName.quarterly .MuiCardContent-root > div:first-of-type,
+.psdk-selectable-card.PackageName.quarterly .MuiFormControlLabel-root .MuiTypography-body1,
+.psdk-selectable-card.PackageName.quarterly .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(1) {
+  background-color: #C9DDFF;
+}
+.psdk-selectable-card.PackageName.annually .MuiCardContent-root > div:first-of-type,
+.psdk-selectable-card.PackageName.annually .MuiFormControlLabel-root .MuiTypography-body1,
+.psdk-selectable-card.PackageName.annually .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(1) {
+  background-color: #FFF0F3;
+}
+
+/* Tenure / retail – smaller muted */
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(3),
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(4),
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(5) {
+  font-size: 0.8125rem;
+  color: var(--helper-text-color, #6c757d);
+  padding: .5rem 1rem .5rem 3.5rem;
+  position: relative;
+}
+
+
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(3) > div:not(:empty)::before,
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(4) > div:not(:empty)::before,
+.psdk-selectable-card.PackageName .MuiCardContent-root > div:last-of-type > div:not(:first-child):nth-of-type(5) > div:not(:empty)::before {
+  content: '';
+  display: inline-block;
+  width: 31px;
+  height: 30px;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMi45OTA1IDUuMDAwMzRDMTIuNjg2MSA1LjI1OTc1IDEyLjUzMzkgNS4zODk0OCAxMi4zNzEzIDUuNDk4NDNDMTEuOTk4NyA1Ljc0ODE4IDExLjU4MDIgNS45MjE1MiAxMS4xNDAxIDYuMDA4NEMxMC45NDgxIDYuMDQ2MzIgMTAuNzQ4OCA2LjA2MjIyIDEwLjM1MDEgNi4wOTQwM0M5LjM0ODM4IDYuMTczOTggOC44NDc1IDYuMjEzOTQgOC40Mjk2NCA2LjM2MTU0QzcuNDYzMTQgNi43MDI5MiA2LjcwMjkyIDcuNDYzMTQgNi4zNjE1NCA4LjQyOTY0QzYuMjEzOTQgOC44NDc1IDYuMTczOTggOS4zNDgzOCA2LjA5NDAzIDEwLjM1MDFDNi4wNjIyMiAxMC43NDg4IDYuMDQ2MzIgMTAuOTQ4MSA2LjAwODQgMTEuMTQwMUM1LjkyMTUyIDExLjU4MDIgNS43NDgxOCAxMS45OTg3IDUuNDk4NDMgMTIuMzcxM0M1LjM4OTQ4IDEyLjUzMzkgNS4yNTk3NyAxMi42ODYxIDUuMDAwMzQgMTIuOTkwNUM0LjM0ODU0IDEzLjc1NTQgNC4wMjI2MyAxNC4xMzc4IDMuODMxNTMgMTQuNTM3NkMzLjM4OTQ5IDE1LjQ2MjUgMy4zODk0OSAxNi41Mzc1IDMuODMxNTMgMTcuNDYyNEM0LjAyMjY0IDE3Ljg2MjMgNC4zNDg1NCAxOC4yNDQ2IDUuMDAwMzQgMTkuMDA5NUM1LjI1OTczIDE5LjMxMzkgNS4zODk0OCAxOS40NjYxIDUuNDk4NDMgMTkuNjI4NkM1Ljc0ODE4IDIwLjAwMTMgNS45MjE1MiAyMC40MTk4IDYuMDA4NCAyMC44NTk5QzYuMDQ2MzIgMjEuMDUxOSA2LjA2MjIyIDIxLjI1MTMgNi4wOTQwMyAyMS42NDk5QzYuMTczOTggMjIuNjUxNiA2LjIxMzk0IDIzLjE1MjUgNi4zNjE1NCAyMy41NzA0QzYuNzAyOTIgMjQuNTM2OSA3LjQ2MzE0IDI1LjI5NzEgOC40Mjk2NCAyNS42Mzg1QzguODQ3NSAyNS43ODYgOS4zNDgzOCAyNS44MjYgMTAuMzUwMSAyNS45MDZDMTAuNzQ4OCAyNS45Mzc4IDEwLjk0ODEgMjUuOTUzOCAxMS4xNDAxIDI1Ljk5MTZDMTEuNTgwMiAyNi4wNzg1IDExLjk5ODcgMjYuMjUxOSAxMi4zNzEzIDI2LjUwMTZDMTIuNTMzOSAyNi42MTA1IDEyLjY4NjEgMjYuNzQwMyAxMi45OTA1IDI2Ljk5OTZDMTMuNzU1NCAyNy42NTE1IDE0LjEzNzggMjcuOTc3NCAxNC41Mzc2IDI4LjE2ODVDMTUuNDYyNSAyOC42MTA1IDE2LjUzNzUgMjguNjEwNSAxNy40NjI0IDI4LjE2ODVDMTcuODYyMyAyNy45Nzc0IDE4LjI0NDYgMjcuNjUxNSAxOS4wMDk1IDI2Ljk5OTZDMTkuMzEzOSAyNi43NDAzIDE5LjQ2NjEgMjYuNjEwNSAxOS42Mjg2IDI2LjUwMTZDMjAuMDAxMyAyNi4yNTE5IDIwLjQxOTggMjYuMDc4NSAyMC44NTk5IDI1Ljk5MTZDMjEuMDUxOSAyNS45NTM4IDIxLjI1MTMgMjUuOTM3OCAyMS42NDk5IDI1LjkwNkMyMi42NTE2IDI1LjgyNiAyMy4xNTI1IDI1Ljc4NiAyMy41NzA0IDI1LjYzODVDMjQuNTM2OSAyNS4yOTcxIDI1LjI5NzEgMjQuNTM2OSAyNS42Mzg1IDIzLjU3MDRDMjUuNzg2IDIzLjE1MjUgMjUuODI2IDIyLjY1MTYgMjUuOTA2IDIxLjY0OTlDMjUuOTM3OCAyMS4yNTEzIDI1Ljk1MzggMjEuMDUxOSAyNS45OTE2IDIwLjg1OTlDMjYuMDc4NSAyMC40MTk4IDI2LjI1MTkgMjAuMDAxMyAyNi41MDE2IDE5LjYyODZDMjYuNjEwNSAxOS40NjYxIDI2Ljc0MDMgMTkuMzEzOSAyNi45OTk2IDE5LjAwOTVDMjcuNjUxNSAxOC4yNDQ2IDI3Ljk3NzQgMTcuODYyMyAyOC4xNjg1IDE3LjQ2MjRDMjguNjEwNSAxNi41Mzc1IDI4LjYxMDUgMTUuNDYyNSAyOC4xNjg1IDE0LjUzNzZDMjcuOTc3NCAxNC4xMzc4IDI3LjY1MTUgMTMuNzU1NCAyNi45OTk2IDEyLjk5MDVDMjYuNzQwMyAxMi42ODYxIDI2LjYxMDUgMTIuNTMzOSAyNi41MDE2IDEyLjM3MTNDMjYuMjUxOSAxMS45OTg3IDI2LjA3ODUgMTEuNTgwMiAyNS45OTE2IDExLjE0MDFDMjUuOTUzOCAxMC45NDgxIDI1LjkzNzggMTAuNzQ4OCAyNS45MDYgMTAuMzUwMUMyNS44MjYgOS4zNDgzOCAyNS43ODYgOC44NDc1IDI1LjYzODUgOC40Mjk2NEMyNS4yOTcxIDcuNDYzMTQgMjQuNTM2OSA2LjcwMjkyIDIzLjU3MDQgNi4zNjE1NEMyMy4xNTI1IDYuMjEzOTQgMjIuNjUxNiA2LjE3Mzk4IDIxLjY0OTkgNi4wOTQwM0MyMS4yNTEzIDYuMDYyMjIgMjEuMDUxOSA2LjA0NjMyIDIwLjg1OTkgNi4wMDg0QzIwLjQxOTggNS45MjE1MiAyMC4wMDEzIDUuNzQ4MTggMTkuNjI4NiA1LjQ5ODQzQzE5LjQ2NjEgNS4zODk0OCAxOS4zMTM5IDUuMjU5NzcgMTkuMDA5NSA1LjAwMDM0QzE4LjI0NDYgNC4zNDg1NCAxNy44NjIzIDQuMDIyNjQgMTcuNDYyNCAzLjgzMTUzQzE2LjUzNzUgMy4zODk0OSAxNS40NjI1IDMuMzg5NDkgMTQuNTM3NiAzLjgzMTUzQzE0LjEzNzggNC4wMjI2MyAxMy43NTU0IDQuMzQ4NTQgMTIuOTkwNSA1LjAwMDM0Wk0yMS40NjY5IDEzLjMyODlDMjEuODY0MSAxMi45MzE2IDIxLjg2NDEgMTIuMjg3NSAyMS40NjY5IDExLjg5MDJDMjEuMDY5NiAxMS40OTI5IDIwLjQyNTQgMTEuNDkyOSAyMC4wMjgxIDExLjg5MDJMMTMuOTY1NCAxNy45NTNMMTEuOTcxOCAxNS45NTk1QzExLjU3NDUgMTUuNTYyMyAxMC45MzA0IDE1LjU2MjMgMTAuNTMzMSAxNS45NTk1QzEwLjEzNTggMTYuMzU2OCAxMC4xMzU4IDE3LjAwMDkgMTAuNTMzMSAxNy4zOTgzTDEzLjI0NiAyMC4xMTExQzEzLjY0MzMgMjAuNTA4NCAxNC4yODc0IDIwLjUwODQgMTQuNjg0OCAyMC4xMTExTDIxLjQ2NjkgMTMuMzI4OVoiIGZpbGw9IiMzNUJFM0EiLz4gPC9zdmc+") !important;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: transparent;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 1rem;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.MuiTableContainer-root{
+  box-shadow: none;
+}
+
+.MuiTableContainer-root>[class^="makeStyles-label"]>span{
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--app-neutral-color);
+}
+.MuiTableContainer-root > table {
+  border-top: 1px solid lightgray;
+  border-left: 1px solid lightgray;
+}
+.MuiTableContainer-root > table > thead {
+  background: var(--app-neutral-light-color);
+}
+.template-title-container,
+.grid-column h4,
+.MuiTableContainer-root>[class^="makeStyles-label"] {
+  border-bottom: solid 1px var(--app-neutral-light-color);
+  font-size: 1.1rem;
+  font-weight: 400 !important;
+  color: var(--app-primary-color);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  margin-top: 0px;
+  display: flex;
+}
+.template-title-container b{
+  font-weight: normal;
+}
+/*SELECTED PRODUCTS STYLES*/
+.SelectedProductInformation {
+  margin-bottom: 1rem;
+}
+.SelectedProductInformation .productTable>.MuiGrid2-root{
+  display:grid;
+  grid-template-columns: repeat(4, auto);
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid var(--app-neutral-color);
+}
+.SelectedProductInformation .productTable .MuiGrid2-container{
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: .4rem;
+  grid-auto-rows: max-content;
+}
+.SelectedProductInformation .productTable .MuiGrid2-container>.MuiGrid2-root:first-child{
+  width: 100%;
+  background-color: #6F6C8F;
+  padding: 7px 14px;
+}
+.SelectedProductInformation .productTable .MuiGrid2-container>.MuiGrid2-root:first-child>span{
+  color: var(--app-form-bg-color);
+}
+.SelectedProductInformation .productTable .productValue>span{
+  font-weight: 600;
+  font-size: .9rem;
+  padding: 7px 14px;
+  display: block;
+}

@@ -1,0 +1,80 @@
+/* Flow container – root wrapper */
+.psdk-flow-container {
+  text-align: left;
+  max-width: 1400px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1.5rem;
+  padding: 0 1rem;
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Card (assignment container) */
+.psdk-flow-container .psdk-flow-container-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Card header (assignment header with title / stages) */
+.psdk-flow-container .psdk-flow-container-card .MuiCardHeader-root {
+  padding: 1rem 1.5rem;
+  background-color: var(--app-neutral-light-color, #f5f5f5);
+  border-bottom: 1px solid var(--app-neutral-color, rgba(0, 0, 0, 0.12));
+}
+
+.psdk-flow-container .psdk-flow-container-card .MuiCardHeader-content {
+  min-width: 0;
+}
+
+/* Title area (assignment name or stages breadcrumb) */
+.psdk-flow-container .psdk-flow-container-header-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary-color, rgba(0, 0, 0, 0.87));
+}
+
+/* Subheader (case ID, priority) */
+.psdk-flow-container .psdk-flow-container-card .MuiCardHeader-subheader {
+  font-size: 0.875rem;
+  color: var(--text-secondary-color, rgba(0, 0, 0, 0.6));
+  margin-top: 4px;
+}
+
+/* Avatar in header */
+.psdk-flow-container .psdk-flow-container-card .MuiCardHeader-avatar {
+  margin-right: 12px;
+}
+
+/* Stages (Breadcrumbs) when shown in header */
+.psdk-flow-container .psdk-flow-container-stages {
+  padding: 0;
+  margin: 0;
+}
+
+.psdk-flow-container .psdk-flow-container-stages .MuiBreadcrumbs-ol {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+span.MuiTypography-root.MuiTypography-h5.makeStyles-completedStage-35.css-dcjcj1-MuiTypography-root,
+span.MuiTypography-root.MuiTypography-h5.makeStyles-currentStage-36.css-dcjcj1-MuiTypography-root {
+  font-size: 16px !important;
+  font-weight: bold;
+}
+
+.psdk-flow-container .psdk-flow-container-stages .MuiCard-root {
+  box-shadow: none;
+  background-color: var(--app-neutral-light-color);
+  padding: 10px !important;
+  border-radius: 8px;
+  margin: 0 0 14px 0;
+}
+
+/* Alert / success message */
+.psdk-flow-container .psdk-flow-container-alert {
+  margin-top: 1rem;
+  border-radius: 8px;
+}
